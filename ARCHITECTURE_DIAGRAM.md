@@ -1,6 +1,22 @@
-## System Architecture Overview
+# Talk-to-Data Architecture Documentation
 
-![System Architecture](images/system_architecture.svg)
+## 📊 Visual Architecture Diagrams
+
+### System Architecture
+![System Architecture](images/system_architecture.png)
+*Complete system component diagram showing all agents and their interactions*
+
+### Data Flow
+![Data Flow](images/data_flow.png)
+*7-phase workflow from user request through to comprehensive response*
+
+### RAG Pipeline
+![RAG Pipeline](images/rag_pipeline.png)
+*Retrieval Augmented Generation pipeline for semantic schema discovery*
+
+---
+
+## System Architecture Overview
 
 ## Agent Interaction Flow
 
@@ -208,7 +224,6 @@ Orchestrator
 
 ## Data Flow
 
-![Data Flow](images/data_flow.svg)
 
 
 ## Tool Integration
@@ -235,7 +250,6 @@ Viz Agent ───────┐
 
 ## RAG Pipeline
 
-![RAG Pipeline](images/rag_pipeline.svg)
 
 
 This visualization shows how all components work together in the agent-based SQL analyst system!

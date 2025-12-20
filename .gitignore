@@ -73,3 +73,13 @@ data/schema_cache/*.json
 data/vector_store/*.bin
 data/memory/
 tools/_*.py
+
+# Utility/Development Scripts (not needed in production)
+apply_fix.py
+check_data.py
+check_db.py
+demo_agents.py
+validate.py
+test_payload.json
+*.bat
+cleanup_repo.ps1
