@@ -3,16 +3,136 @@
 ## 📊 Visual Architecture Diagrams
 
 ### System Architecture
-![System Architecture](images/system_architecture.png)
-*Complete system component diagram showing all agents and their interactions*
 
-### Data Flow
-![Data Flow](images/data_flow.png)
-*7-phase workflow from user request through to comprehensive response*
+```mermaid
+graph TB
+    UI[USER INTERFACE<br/>Web UI / API / Command Line]
+    API[FASTAPI GATEWAY<br/>POST /api/query/analyze]
+    ORCH[AGENT ORCHESTRATOR<br/>Coordinates all agents and workflow]
+    
+    PLANNER[PLANNER<br/>AGENT]
+    SCHEMA[SCHEMA<br/>AGENT<br/>RAG]
+    SQLGEN[SQL<br/>GENERATOR<br/>AGENT]
+    
+    VECTOR[VECTOR<br/>STORE<br/>FAISS]
+    VALIDATOR[SQL<br/>VALIDATOR<br/>TOOL]
+    EXECUTOR[SQL<br/>EXECUTOR<br/>TOOL]
+    
+    INSIGHT[INSIGHT<br/>AGENT]
+    VIZ[VIZ<br/>AGENT]
+    MEMORY[MEMORY<br/>AGENT]
+    
+    RESPONSE[COMPREHENSIVE RESPONSE<br/>SQL + Data + Insights + Charts + Follow-ups]
+    
+    UI --> API
+    API --> ORCH
+    ORCH --> PLANNER
+    ORCH --> SCHEMA
+    ORCH --> SQLGEN
+    
+    SCHEMA --> VECTOR
+    SQLGEN --> VALIDATOR
+    VALIDATOR --> EXECUTOR
+    
+    EXECUTOR --> INSIGHT
+    EXECUTOR --> VIZ
+    EXECUTOR --> MEMORY
+    
+    INSIGHT --> RESPONSE
+    VIZ --> RESPONSE
+    MEMORY --> RESPONSE
+    
+    style UI fill:#2196F3,stroke:#1565C0,color:#fff
+    style API fill:#E3F2FD,stroke:#1976D2
+    style ORCH fill:#4CAF50,stroke:#2E7D32,color:#fff
+    style PLANNER fill:#E3F2FD,stroke:#1976D2
+    style SCHEMA fill:#4DB6AC,stroke:#00695C,color:#fff
+    style SQLGEN fill:#E3F2FD,stroke:#1976D2
+    style VECTOR fill:#E3F2FD,stroke:#1976D2
+    style VALIDATOR fill:#FFD54F,stroke:#F57F17
+    style EXECUTOR fill:#FFD54F,stroke:#F57F17
+    style INSIGHT fill:#81C784,stroke:#388E3C,color:#fff
+    style VIZ fill:#FF8A65,stroke:#D84315,color:#fff
+    style MEMORY fill:#81C784,stroke:#388E3C,color:#fff
+    style RESPONSE fill:#66BB6A,stroke:#2E7D32,color:#fff
+```
+
+### Data Flow Architecture
+
+```mermaid
+flowchart TD
+    START[Natural Language Query]
+    PHASE1[PHASE 1: REQUEST RECEPTION<br/>FastAPI Gateway → Validation]
+    PHASE2[PHASE 2: UNDERSTANDING<br/>Planner Agent → Intent Analysis]
+    PHASE3[PHASE 3: SCHEMA DISCOVERY<br/>Schema Agent → RAG → Vector Search]
+    PHASE4[PHASE 4: SQL GENERATION<br/>SQL Generator → Validator]
+    PHASE5[PHASE 5: EXECUTION<br/>SQL Executor → Database Query]
+    PHASE6[PHASE 6: PARALLEL ANALYSIS<br/>Insight + Viz + Memory Agents]
+    PHASE7[PHASE 7: RESPONSE ASSEMBLY<br/>Orchestrator Combines All Outputs]
+    END[COMPREHENSIVE JSON RESPONSE<br/>✓ SQL ✓ Data ✓ Insights ✓ Charts ✓ Follow-ups]
+    
+    START --> PHASE1
+    PHASE1 --> PHASE2
+    PHASE2 --> PHASE3
+    PHASE3 --> PHASE4
+    PHASE4 --> PHASE5
+    PHASE5 --> PHASE6
+    PHASE6 --> PHASE7
+    PHASE7 --> END
+    
+    style START fill:#FFF9C4,stroke:#F57F17
+    style PHASE1 fill:#C8E6C9,stroke:#2E7D32
+    style PHASE2 fill:#C8E6C9,stroke:#2E7D32
+    style PHASE3 fill:#C8E6C9,stroke:#2E7D32
+    style PHASE4 fill:#C8E6C9,stroke:#2E7D32
+    style PHASE5 fill:#C8E6C9,stroke:#2E7D32
+    style PHASE6 fill:#FFE0B2,stroke:#E65100
+    style PHASE7 fill:#C8E6C9,stroke:#2E7D32
+    style END fill:#81C784,stroke:#388E3C,color:#fff
+```
 
 ### RAG Pipeline
-![RAG Pipeline](images/rag_pipeline.png)
-*Retrieval Augmented Generation pipeline for semantic schema discovery*
+
+```mermaid
+flowchart TD
+    subgraph PREP[" PREPARATION PHASE - One-time Setup "]
+        DB[(Database<br/>Schema)]
+        DOCS[Document Creation<br/>Tables • Columns • Relationships]
+        EMBED[Embedding Generation<br/>all-MiniLM-L6-v2<br/>384 dimensions]
+        STORE[(Vector Store<br/>FAISS)]
+        
+        DB --> DOCS
+        DOCS --> EMBED
+        EMBED --> STORE
+    end
+    
+    subgraph QUERY[" QUERY-TIME PHASE - Real-time "]
+        Q[User Question]
+        QEMBED[Query Embedding<br/>Same model]
+        SEARCH[Semantic Search<br/>FAISS<br/>Cosine Similarity]
+        TOPK[Top-K Results<br/>products 0.92<br/>order_items 0.85]
+        CONTEXT[Context Assembly<br/>Rich Schema Context]
+        SQLOUT[SQL Generation<br/>Using Intent + Context]
+        
+        Q --> QEMBED
+        QEMBED --> SEARCH
+        SEARCH --> TOPK
+        TOPK --> CONTEXT
+        CONTEXT --> SQLOUT
+    end
+    
+    STORE -.->|Searches| SEARCH
+    
+    RESULT[Comprehensive Response<br/>✓ Schema ✓ SQL ✓ Results ✓ Insights]
+    SQLOUT --> RESULT
+    
+    style PREP fill:#E0F2F1,stroke:#00695C
+    style QUERY fill:#FFF3E0,stroke:#E65100
+    style DB fill:#4DB6AC,stroke:#00695C,color:#fff
+    style STORE fill:#4DB6AC,stroke:#00695C,color:#fff
+    style SEARCH fill:#7E57C2,stroke:#512DA8,color:#fff
+    style RESULT fill:#66BB6A,stroke:#2E7D32,color:#fff
+```
 
 ---
 
@@ -222,8 +342,6 @@ Orchestrator
         }
 ```
 
-## Data Flow
-
 
 
 ## Tool Integration
@@ -247,8 +365,6 @@ Viz Agent ───────┐
                  ├─▶ generate_chart_config
                  └─▶ recommend_chart_type
 ```
-
-## RAG Pipeline
 
 
 
