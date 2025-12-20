@@ -25,8 +25,6 @@ This system uses **7 specialized AI agents** that work together:
 6. **Memory Agent** - Manages conversation context for follow-ups
 7. **Executor Tool** - Safely executes validated queries
 
-**➡️ [Read Complete Agent Documentation](README_AGENTS.md)**
-
 ### ✨ Key Features
 
 - 🤖 **Multi-Agent System**: LangChain agents with specialized roles
