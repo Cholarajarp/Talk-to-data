@@ -1,69 +1,6 @@
-# Agent Workflow Visualization
+## System Architecture Overview
 
-## System Architecture Diagram
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        USER INTERFACE                        │
-│              (Web UI / API / Command Line)                   │
-└────────────────────────┬────────────────────────────────────┘
-                         │
-                         │ Natural Language Question
-                         ▼
-┌─────────────────────────────────────────────────────────────┐
-│                   FASTAPI ENDPOINTS                          │
-│              POST /api/query/analyze                         │
-└────────────────────────┬────────────────────────────────────┘
-                         │
-                         ▼
-┌─────────────────────────────────────────────────────────────┐
-│                  AGENT ORCHESTRATOR                          │
-│         (Coordinates all agents and workflow)                │
-└────────────────────────┬────────────────────────────────────┘
-                         │
-         ┌───────────────┼───────────────┐
-         │               │               │
-         ▼               ▼               ▼
-    ┌─────────┐    ┌──────────┐    ┌──────────┐
-    │ PLANNER │───▶│  SCHEMA  │───▶│   SQL    │
-    │  AGENT  │    │  AGENT   │    │ GENERATOR│
-    │         │    │  (RAG)   │    │  AGENT   │
-    └─────────┘    └──────────┘    └──────────┘
-                         │               │
-                         ▼               ▼
-                   ┌──────────┐    ┌──────────┐
-                   │  VECTOR  │    │   SQL    │
-                   │  STORE   │    │ VALIDATOR│
-                   │  FAISS   │    └─────┬────┘
-                   └──────────┘          │
-                                         ▼
-                                   ┌──────────┐
-                                   │   SQL    │
-                                   │ EXECUTOR │
-                                   │   TOOL   │
-                                   └─────┬────┘
-                                         │
-                    ┌────────────────────┼────────────────┐
-                    │                    │                │
-                    ▼                    ▼                ▼
-              ┌──────────┐         ┌──────────┐    ┌──────────┐
-              │ INSIGHT  │         │   VIZ    │    │  MEMORY  │
-              │  AGENT   │         │  AGENT   │    │  AGENT   │
-              └──────────┘         └──────────┘    └──────────┘
-                    │                    │                │
-                    └────────────────────┼────────────────┘
-                                         │
-                                         ▼
-                              ┌────────────────────┐
-                              │ COMPREHENSIVE      │
-                              │ RESPONSE           │
-                              │ - SQL              │
-                              │ - Data             │
-                              │ - Insights         │
-                              │ - Chart Config     │
-                              │ - Follow-ups       │
-                              └────────────────────┘
-```
+![System Architecture](images/system_architecture.svg)
 
 ## Agent Interaction Flow
 
@@ -271,40 +208,8 @@ Orchestrator
 
 ## Data Flow
 
-```
-Natural Language
-       │
-       ▼
-[Planner Agent] ─────┐
-       │             │
-       ▼             │
-[Schema Search]      │
-   (RAG)             │
-       │             │
-       ▼             │
-[SQL Generation] ────┤
-       │             │
-       ▼             │
-[Validation]         │ Agent
-       │             │ Orchestrator
-       ▼             │ Coordinates
-[Execution]          │ All Steps
-       │             │
-       ▼             │
-[Results]            │
-       │             │
-  ┌────┴────┐        │
-  ▼         ▼        │
-[Insights] [Viz] ────┤
-  │         │        │
-  └────┬────┘        │
-       │             │
-       ▼             │
-[Memory Agent] ──────┘
-       │
-       ▼
-Comprehensive Response
-```
+![Data Flow](images/data_flow.svg)
+
 
 ## Tool Integration
 
@@ -330,39 +235,8 @@ Viz Agent ───────┐
 
 ## RAG Pipeline
 
-```
-Database Schema
-       │
-       ▼
-[Document Creation]
-  - Table docs
-  - Column docs
-  - Relationship docs
-       │
-       ▼
-[Embedding Generation]
-  (sentence-transformers)
-  all-MiniLM-L6-v2
-       │
-       ▼
-[Vector Store]
-  (FAISS/ChromaDB)
-       │
-       ▼
-[Semantic Search] ◀─── User Question
-       │
-       ▼
-[Top-K Results]
-  (similarity scores)
-       │
-       ▼
-[Context Assembly]
-       │
-       ▼
-[SQL Generation]
-```
+![RAG Pipeline](images/rag_pipeline.svg)
 
----
 
 This visualization shows how all components work together in the agent-based SQL analyst system!
 

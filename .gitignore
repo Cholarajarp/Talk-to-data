@@ -38,8 +38,11 @@ env/
 .DS_Store
 
 # Database
+*.db
 *.db-journal
 *.sqlite3
+database/*.db
+database/*.bin
 
 # Logs
 *.log
@@ -65,3 +68,8 @@ dist/
 .dmypy.json
 dmypy.json
 
+# Generated Data & Cache
+data/schema_cache/*.json
+data/vector_store/*.bin
+data/memory/
+tools/_*.py

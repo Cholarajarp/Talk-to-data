@@ -1,0 +1,127 @@
+<svg viewBox="0 0 1200 1400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .box { fill: #E3F2FD; stroke: #1976D2; stroke-width: 2; }
+      .box-highlight { fill: #C8E6C9; stroke: #388E3C; stroke-width: 2; }
+      .box-critical { fill: #FFF9C4; stroke: #F57F17; stroke-width: 2; }
+      .label { font-family: Arial, sans-serif; font-size: 14px; text-anchor: middle; }
+      .title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; text-anchor: middle; }
+      .arrow { stroke: #333; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .text-small { font-family: Arial, sans-serif; font-size: 12px; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#333" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="600" y="40" class="title">TALK-TO-DATA System Architecture</text>
+
+  <!-- User Interface -->
+  <rect x="350" y="60" width="500" height="80" class="box"/>
+  <text x="600" y="95" class="label">USER INTERFACE</text>
+  <text x="600" y="115" class="text-small">Web UI / API / Command Line</text>
+
+  <!-- Arrow -->
+  <path d="M 600 140 L 600 180" class="arrow"/>
+
+  <!-- FastAPI Gateway -->
+  <rect x="350" y="180" width="500" height="80" class="box"/>
+  <text x="600" y="215" class="label">FASTAPI GATEWAY</text>
+  <text x="600" y="235" class="text-small">POST /api/query/analyze</text>
+
+  <!-- Arrow -->
+  <path d="M 600 260 L 600 300" class="arrow"/>
+
+  <!-- Orchestrator -->
+  <rect x="300" y="300" width="600" height="80" class="box-highlight"/>
+  <text x="600" y="335" class="label">AGENT ORCHESTRATOR</text>
+  <text x="600" y="355" class="text-small">Coordinates All Agents & Workflow</text>
+
+  <!-- Arrows to agents -->
+  <path d="M 450 380 L 350 420" class="arrow"/>
+  <path d="M 600 380 L 600 420" class="arrow"/>
+  <path d="M 750 380 L 850 420" class="arrow"/>
+
+  <!-- Three main agents -->
+  <!-- Planner Agent -->
+  <rect x="250" y="420" width="200" height="80" class="box"/>
+  <text x="350" y="455" class="label">PLANNER AGENT</text>
+  <text x="350" y="475" class="text-small">Intent Analysis</text>
+
+  <!-- Schema Agent -->
+  <rect x="500" y="420" width="200" height="80" class="box"/>
+  <text x="600" y="455" class="label">SCHEMA AGENT</text>
+  <text x="600" y="475" class="text-small">(RAG)</text>
+
+  <!-- SQL Generator -->
+  <rect x="750" y="420" width="200" height="80" class="box"/>
+  <text x="850" y="455" class="label">SQL GENERATOR</text>
+  <text x="850" y="475" class="text-small">AGENT</text>
+
+  <!-- Arrows from Schema and SQL -->
+  <path d="M 600 500 L 600 540" class="arrow"/>
+  <path d="M 850 500 L 850 540" class="arrow"/>
+
+  <!-- Vector Store and Validator -->
+  <rect x="500" y="540" width="180" height="80" class="box"/>
+  <text x="590" y="575" class="label">VECTOR STORE</text>
+  <text x="590" y="595" class="text-small">(FAISS)</text>
+
+  <rect x="750" y="540" width="180" height="80" class="box-critical"/>
+  <text x="840" y="575" class="label">SQL VALIDATOR</text>
+  <text x="840" y="595" class="text-small">TOOL</text>
+
+  <!-- Arrow to Executor -->
+  <path d="M 840 620 L 840 660" class="arrow"/>
+
+  <!-- SQL Executor -->
+  <rect x="750" y="660" width="180" height="80" class="box-critical"/>
+  <text x="840" y="695" class="label">SQL EXECUTOR</text>
+  <text x="840" y="715" class="text-small">TOOL</text>
+
+  <!-- Arrows to analysis agents -->
+  <path d="M 750 700 L 400 780" class="arrow"/>
+  <path d="M 840 740 L 600 780" class="arrow"/>
+  <path d="M 930 700 L 850 780" class="arrow"/>
+
+  <!-- Three analysis agents -->
+  <rect x="300" y="780" width="180" height="80" class="box"/>
+  <text x="390" y="815" class="label">INSIGHT AGENT</text>
+  <text x="390" y="835" class="text-small">Analysis</text>
+
+  <rect x="510" y="780" width="180" height="80" class="box"/>
+  <text x="600" y="815" class="label">VIZ AGENT</text>
+  <text x="600" y="835" class="text-small">Charts</text>
+
+  <rect x="720" y="780" width="180" height="80" class="box"/>
+  <text x="810" y="815" class="label">MEMORY AGENT</text>
+  <text x="810" y="835" class="text-small">Context</text>
+
+  <!-- Arrows to final response -->
+  <path d="M 390 860 L 550 920" class="arrow"/>
+  <path d="M 600 860 L 600 920" class="arrow"/>
+  <path d="M 810 860 L 650 920" class="arrow"/>
+
+  <!-- Final Response -->
+  <rect x="400" y="920" width="400" height="120" class="box-highlight"/>
+  <text x="600" y="950" class="label">COMPREHENSIVE RESPONSE</text>
+  <text x="600" y="975" class="text-small">✓ Generated SQL</text>
+  <text x="600" y="1000" class="text-small">✓ Execution Results</text>
+  <text x="600" y="1025" class="text-small">✓ Data Insights</text>
+
+  <!-- Legend -->
+  <text x="50" y="1150" class="title" style="text-anchor: start; font-size: 14px; font-weight: bold;">Legend:</text>
+  
+  <rect x="50" y="1170" width="30" height="30" class="box"/>
+  <text x="100" y="1190" class="text-small" style="text-anchor: start;">Standard Agent/Component</text>
+
+  <rect x="50" y="1210" width="30" height="30" class="box-highlight"/>
+  <text x="100" y="1230" class="text-small" style="text-anchor: start;">Core Coordinator</text>
+
+  <rect x="50" y="1250" width="30" height="30" class="box-critical"/>
+  <text x="100" y="1270" class="text-small" style="text-anchor: start;">Safety/Critical Component</text>
+
+  <!-- Footer -->
+  <text x="600" y="1350" class="text-small" style="text-anchor: middle; fill: #666;">Natural Language → SQL Analysis → Comprehensive Insights</text>
+</svg>
