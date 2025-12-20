@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talk to Data - SQL Data Analyst Assistant</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>💬 Talk to Data</h1>
+                <p class="subtitle">Ask questions in plain English, get SQL-powered insights</p>
+            </div>
+            <button id="schemaToggle" class="btn btn-secondary">
+                📊 View Schema
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Schema Panel (collapsible) -->
+            <aside id="schemaPanel" class="schema-panel hidden">
+                <div class="panel-header">
+                    <h2>Database Schema</h2>
+                    <button id="closeSchema" class="btn-close">✕</button>
+                </div>
+                <div id="schemaContent" class="schema-content">
+                    <div class="loading">Loading schema...</div>
+                </div>
+            </aside>
+
+            <!-- Query Section -->
+            <section class="query-section">
+                <!-- Natural Language Input -->
+                <div class="input-group">
+                    <label for="questionInput">Ask a question about your data:</label>
+                    <textarea
+                        id="questionInput"
+                        class="input-field"
+                        placeholder="Example: Top 5 products by revenue last month"
+                        rows="3"
+                    ></textarea>
+                    <button id="generateBtn" class="btn btn-primary">
+                        🚀 Generate SQL
+                    </button>
+                </div>
+
+                <!-- Example Questions -->
+                <div class="examples">
+                    <p><strong>Try these examples:</strong></p>
+                    <div class="example-chips">
+                        <button class="chip" data-question="Top 5 products by revenue">Top 5 products by revenue</button>
+                        <button class="chip" data-question="Average salary by department">Average salary by department</button>
+                        <button class="chip" data-question="Monthly sales trend for 2024">Monthly sales trend for 2024</button>
+                        <button class="chip" data-question="Customer distribution by city">Customer distribution by city</button>
+                    </div>
+                </div>
+
+                <!-- Generated SQL Display -->
+                <div id="sqlSection" class="sql-section hidden">
+                    <div class="section-header">
+                        <h3>Generated SQL Query</h3>
+                        <div class="action-buttons">
+                            <button id="copyBtn" class="btn btn-small">📋 Copy</button>
+                            <button id="executeBtn" class="btn btn-primary btn-small">▶️ Execute</button>
+                        </div>
+                    </div>
+                    <pre id="sqlDisplay" class="code-block"></pre>
+                    <p id="sqlExplanation" class="explanation"></p>
+                </div>
+
+                <!-- Results Section -->
+                <div id="resultsSection" class="results-section hidden">
+                    <h3>Query Results</h3>
+                    <div class="results-meta">
+                        <span id="rowCount" class="badge">0 rows</span>
+                        <span id="execTime" class="badge">0.00s</span>
+                    </div>
+
+                    <!-- Visualization -->
+                    <div id="chartContainer" class="chart-container hidden">
+                        <canvas id="resultChart"></canvas>
+                    </div>
+
+                    <!-- Data Table -->
+                    <div id="tableContainer" class="table-container">
+                        <table id="resultTable" class="data-table">
+                            <thead id="tableHead"></thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Insights Section -->
+                <div id="insightsSection" class="insights-section hidden">
+                    <div class="section-header">
+                        <h3>💡 Business Insights</h3>
+                        <button id="generateInsightsBtn" class="btn btn-secondary btn-small">
+                            Generate Insights
+                        </button>
+                    </div>
+                    <div id="insightsContent" class="insights-content">
+                        <!-- Insights will be populated here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <p id="loadingMessage">Processing...</p>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+

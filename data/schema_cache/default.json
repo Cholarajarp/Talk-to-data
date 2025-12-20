@@ -1,0 +1,321 @@
+{
+  "timestamp": "2025-12-19T22:12:21.219134",
+  "schema": {
+    "success": true,
+    "tables": {
+      "customers": {
+        "columns": [
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "nullable": true,
+            "primary_key": 1
+          },
+          {
+            "name": "first_name",
+            "type": "VARCHAR(50)",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "last_name",
+            "type": "VARCHAR(50)",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "email",
+            "type": "VARCHAR(100)",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "phone",
+            "type": "VARCHAR(20)",
+            "nullable": true,
+            "primary_key": 0
+          },
+          {
+            "name": "city",
+            "type": "VARCHAR(50)",
+            "nullable": true,
+            "primary_key": 0
+          },
+          {
+            "name": "state",
+            "type": "VARCHAR(50)",
+            "nullable": true,
+            "primary_key": 0
+          },
+          {
+            "name": "country",
+            "type": "VARCHAR(50)",
+            "nullable": true,
+            "primary_key": 0
+          },
+          {
+            "name": "registration_date",
+            "type": "DATE",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "customer_segment",
+            "type": "VARCHAR(20)",
+            "nullable": true,
+            "primary_key": 0
+          }
+        ],
+        "foreign_keys": []
+      },
+      "employees": {
+        "columns": [
+          {
+            "name": "employee_id",
+            "type": "INTEGER",
+            "nullable": true,
+            "primary_key": 1
+          },
+          {
+            "name": "first_name",
+            "type": "VARCHAR(50)",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "last_name",
+            "type": "VARCHAR(50)",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "email",
+            "type": "VARCHAR(100)",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "department",
+            "type": "VARCHAR(50)",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "job_title",
+            "type": "VARCHAR(100)",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "salary",
+            "type": "DECIMAL(10, 2)",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "hire_date",
+            "type": "DATE",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "manager_id",
+            "type": "INTEGER",
+            "nullable": true,
+            "primary_key": 0
+          },
+          {
+            "name": "city",
+            "type": "VARCHAR(50)",
+            "nullable": true,
+            "primary_key": 0
+          }
+        ],
+        "foreign_keys": [
+          {
+            "column": "manager_id",
+            "referenced_table": "employees",
+            "referenced_column": "employee_id"
+          }
+        ]
+      },
+      "order_items": {
+        "columns": [
+          {
+            "name": "item_id",
+            "type": "INTEGER",
+            "nullable": true,
+            "primary_key": 1
+          },
+          {
+            "name": "order_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "product_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "quantity",
+            "type": "INTEGER",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "unit_price",
+            "type": "DECIMAL(10, 2)",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "discount_percent",
+            "type": "DECIMAL(5, 2)",
+            "nullable": true,
+            "primary_key": 0
+          },
+          {
+            "name": "line_total",
+            "type": "DECIMAL(10, 2)",
+            "nullable": false,
+            "primary_key": 0
+          }
+        ],
+        "foreign_keys": [
+          {
+            "column": "order_id",
+            "referenced_table": "orders",
+            "referenced_column": "order_id"
+          },
+          {
+            "column": "product_id",
+            "referenced_table": "products",
+            "referenced_column": "product_id"
+          }
+        ]
+      },
+      "orders": {
+        "columns": [
+          {
+            "name": "order_id",
+            "type": "INTEGER",
+            "nullable": true,
+            "primary_key": 1
+          },
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "order_date",
+            "type": "DATE",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "ship_date",
+            "type": "DATE",
+            "nullable": true,
+            "primary_key": 0
+          },
+          {
+            "name": "delivery_date",
+            "type": "DATE",
+            "nullable": true,
+            "primary_key": 0
+          },
+          {
+            "name": "shipping_cost",
+            "type": "DECIMAL(10, 2)",
+            "nullable": true,
+            "primary_key": 0
+          },
+          {
+            "name": "order_status",
+            "type": "VARCHAR(20)",
+            "nullable": true,
+            "primary_key": 0
+          },
+          {
+            "name": "payment_method",
+            "type": "VARCHAR(30)",
+            "nullable": true,
+            "primary_key": 0
+          }
+        ],
+        "foreign_keys": [
+          {
+            "column": "customer_id",
+            "referenced_table": "customers",
+            "referenced_column": "customer_id"
+          }
+        ]
+      },
+      "products": {
+        "columns": [
+          {
+            "name": "product_id",
+            "type": "INTEGER",
+            "nullable": true,
+            "primary_key": 1
+          },
+          {
+            "name": "product_name",
+            "type": "VARCHAR(100)",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "category",
+            "type": "VARCHAR(50)",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "subcategory",
+            "type": "VARCHAR(50)",
+            "nullable": true,
+            "primary_key": 0
+          },
+          {
+            "name": "brand",
+            "type": "VARCHAR(50)",
+            "nullable": true,
+            "primary_key": 0
+          },
+          {
+            "name": "unit_price",
+            "type": "DECIMAL(10, 2)",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "cost_price",
+            "type": "DECIMAL(10, 2)",
+            "nullable": false,
+            "primary_key": 0
+          },
+          {
+            "name": "stock_quantity",
+            "type": "INTEGER",
+            "nullable": true,
+            "primary_key": 0
+          },
+          {
+            "name": "created_date",
+            "type": "DATE",
+            "nullable": false,
+            "primary_key": 0
+          }
+        ],
+        "foreign_keys": []
+      }
+    },
+    "table_count": 5
+  }
+}
