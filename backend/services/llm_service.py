@@ -42,8 +42,9 @@ class LLMService:
                 raise ImportError("OpenAI SDK not available. Check Python version compatibility.")
             if not settings.openai_api_key:
                 logger.warning("OpenAI API key not configured")
-            openai.api_key = settings.openai_api_key
-            self.client = None  # Use openai module directly
+
+            # Use new OpenAI client
+            self.client = openai.OpenAI(api_key=settings.openai_api_key)
         elif self.provider == "anthropic":
             if not ANTHROPIC_AVAILABLE:
                 logger.error("Anthropic provider selected but not available")
@@ -256,8 +257,8 @@ SUMMARY:
     def _generate_openai(self, prompt: str, temperature: float = 0.1) -> str:
         """Generate response using OpenAI."""
         try:
-            response = openai.ChatCompletion.create(
-                model="gpt-4",
+            response = self.client.chat.completions.create(
+                model=settings.openai_model or "gpt-4",
                 messages=[
                     {"role": "system", "content": "You are a helpful SQL and data analysis expert."},
                     {"role": "user", "content": prompt}

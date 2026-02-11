@@ -2,6 +2,7 @@
 Talk to Data - SQL Data Analyst Assistant
 Main FastAPI application entry point.
 """
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -20,24 +21,12 @@ from backend.utils.monitoring import setup_logging, performance_monitor
 setup_logging()
 
 
-# Create FastAPI app
-app = FastAPI(
-    title="Talk to Data - SQL Data Analyst Assistant",
-    description="Natural language to SQL query converter with AI-powered insights",
-    version="1.0.0",
-    docs_url="/api/docs",
-    redoc_url="/api/redoc"
-)
-
-
-@app.on_event("startup")
-async def startup_event():
-    """Initialize application on startup."""
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Initialize application on startup and cleanup on shutdown."""
     logger.info("=" * 60)
     logger.info("Starting Talk to Data - SQL Data Analyst Assistant")
     logger.info("=" * 60)
-    # logger.info("Startup logic temporarily disabled for debugging.")
-    # return
 
     # Initialize database
     try:
@@ -108,11 +97,21 @@ async def startup_event():
     logger.info(f"🤖 LLM Provider: {settings.llm_provider} ({settings.gemini_model if settings.llm_provider == 'gemini' else 'N/A'})")
     logger.info("=" * 60)
 
+    yield
 
-@app.on_event("shutdown")
-async def shutdown_event():
     """Cleanup on application shutdown."""
     logger.info("Shutting down Talk to Data...")
+
+
+# Create FastAPI app
+app = FastAPI(
+    title="Talk to Data - SQL Data Analyst Assistant",
+    description="Natural language to SQL query converter with AI-powered insights",
+    version="1.0.0",
+    docs_url="/api/docs",
+    redoc_url="/api/redoc",
+    lifespan=lifespan
+)
 
 # CORS middleware
 app.add_middleware(
@@ -190,4 +189,3 @@ if __name__ == "__main__":
         reload=settings.reload,
         log_level=settings.log_level.lower()
     )
-

@@ -54,21 +54,21 @@ def check_dependencies():
     print("\nChecking dependencies...")
 
     required = [
-        "fastapi",
-        "langchain",
-        "faiss-cpu",
-        "sentence_transformers",
-        "sqlalchemy",
-        "pandas"
+        ("fastapi", "fastapi"),
+        ("langchain", "langchain"),
+        ("faiss-cpu", "faiss"),
+        ("sentence-transformers", "sentence_transformers"),
+        ("sqlalchemy", "sqlalchemy"),
+        ("pandas", "pandas")
     ]
 
     missing = []
-    for package in required:
+    for package, module in required:
         try:
-            __import__(package.replace("-", "_"))
+            __import__(module)
             print(f"  ✓ {package}")
         except ImportError:
-            print(f"  ❌ {package} - MISSING")
+            print(f"  ❌ {package} (module: {module}) - MISSING")
             missing.append(package)
 
     if missing:
