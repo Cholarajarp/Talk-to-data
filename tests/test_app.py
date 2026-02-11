@@ -14,20 +14,17 @@ from backend.utils.query_validator import query_validator
 from database.db_manager import db_manager
 
 
-client = TestClient(app)
-
-
 class TestAPI:
     """Test API endpoints."""
 
-    def test_health_check(self):
+    def test_health_check(self, client):
         """Test health check endpoint."""
         response = client.get("/health")
         assert response.status_code == 200
         data = response.json()
         assert data["status"] == "healthy"
 
-    def test_get_schema(self):
+    def test_get_schema(self, client):
         """Test schema endpoint."""
         response = client.get("/api/schema")
         assert response.status_code == 200
@@ -35,7 +32,7 @@ class TestAPI:
         assert "tables" in data
         assert isinstance(data["tables"], dict)
 
-    def test_query_generation(self):
+    def test_query_generation(self, client):
         """Test SQL query generation."""
         # Note: This requires a valid API key
         response = client.post(
